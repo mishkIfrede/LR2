@@ -12,6 +12,10 @@ public class ConfigClass {
         return new PanelInputProvider();
     }
     @Bean
+    public RandomComponentFactory randomComponentFactory() {
+        return new RandomComponentFactory();
+    }
+    @Bean
     // Bean класса панели управления.
     public ControlPanel controlPanel(RandomComponentFactory factory, PanelInputProvider inputProvider) {
         int width = inputProvider.getWidth();

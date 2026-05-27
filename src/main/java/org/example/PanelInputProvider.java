@@ -1,4 +1,6 @@
 package org.example;
+import org.springframework.stereotype.Component;
+
 import java.util.Scanner;
 // Класс - организатор ввода параметров панели.
 public class PanelInputProvider {

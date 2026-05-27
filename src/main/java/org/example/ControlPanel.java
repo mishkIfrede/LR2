@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import java.util.*;
 
-@Component // превращение в spring bean
+// @Component // больше не компонент
 @Scope("singleton") // создаём единственный экземлпяр
 // Класс объекта панели управления.
 public class ControlPanel {
@@ -15,8 +15,10 @@ public class ControlPanel {
     private final List<Lamp> lamps = new ArrayList<>(); // список существующих ламп
     private final Map<Integer, Button> buttonMap = new HashMap<>(); // список кнопок (с порядковыми номерами)
 
-    @Autowired // внедрение зависимости
-    private RandomComponentFactory factory;  // Внедряем фабрику
+    @Autowired
+    private PrintVisitor printer;
+    // @Autowired // зависимость внедряется в конфиге, так как фабрика теперь Spring bean
+    // private RandomComponentFactory factory;  // Внедряем фабрику
 
     // Конструктор.
     public ControlPanel(int width, int height) {
@@ -107,7 +109,7 @@ public class ControlPanel {
             System.out.println();
         }
         System.out.println("\nList of active elements: ");
-        PrintVisitor printer = new PrintVisitor();
+        // PrintVisitor printer = new PrintVisitor();
         for (Button button : buttons) {
             if (button.isPressed()) {
                 button.accept(printer);

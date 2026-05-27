@@ -10,6 +10,8 @@ public class ControlMain {
         Scanner in = new Scanner(System.in);
         // Создание панели 5x5.
         System.out.println();
+        // PanelInputProvider provider = context.getBean(PanelInputProvider.class);
+        // RandomComponentFactory factory = context.getBean(RandomComponentFactory.class);
         System.out.println("Creating panel1...");
         ControlPanel panel1 = context.getBean(ControlPanel.class);
         // Попытка создать второй экземпляр панели (даже не доступен ввод параметров).
